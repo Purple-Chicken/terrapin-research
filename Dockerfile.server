@@ -80,9 +80,9 @@ RUN set -eux; \
       git \
       sqlite3 \
       curl \
-      wget \ 
-      nmap \ 
-      neovim \ 
+      wget \
+      nmap \
+      neovim \
       netcat-traditional \
       tshark \
       ca-certificates \
@@ -119,9 +119,10 @@ COPY lab/gitea-seed.sh /usr/local/bin/gitea-seed.sh
 COPY lab/gitea/app.ini /etc/gitea/app.ini
 COPY lab/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY lab/sshd_lab.conf /etc/ssh/sshd_config.d/lab.conf
+COPY demo/bin/show-release.sh demo/bin/show-strict-kex.sh demo/bin/show-listeners.sh demo/bin/ping-lab.sh /opt/lab/
 
 RUN chmod 0755 /usr/local/bin/gitea /usr/local/bin/russh-server /usr/local/bin/russh-client \
-      /usr/local/bin/lab-entrypoint.sh /usr/local/bin/gitea-seed.sh \
+      /usr/local/bin/lab-entrypoint.sh /usr/local/bin/gitea-seed.sh /opt/lab/* \
     && chown -R git:git /etc/gitea /var/lib/gitea
 
 EXPOSE 22 2222 2223 2224 3000

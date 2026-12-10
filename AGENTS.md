@@ -117,6 +117,9 @@ lab/gitea/app.ini          HTTP 3000, builtin SSH 2224, sqlite, registration off
 lab/supervisord.conf
 lab/sshd_lab.conf          PermitRootLogin and password auth for the lab
 notes/*_commands.sh        connectivity checks; not copied into the images
+demo/bin/                 presenter commands, copied to /opt/lab in the client and server images
+demo/preflight.sh         rehearsal from the docker host
+demo/DEMO.md              live run-of-show
 README.md
 ```
 
