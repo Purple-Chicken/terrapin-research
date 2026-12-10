@@ -20,7 +20,14 @@ tp-client                 tp-attack
 10.5.0.30                 10.5.0.20
 ```
 
-The prompt hostname tells you which pane you are in. Move with `Ctrl-b` and an arrow key.
+The script splits the window before it starts any container. Each server pane then prints its release, strict key exchange result, and listeners. The client pane prints the peer key exchange for `10.5.0.10` and `10.5.0.11`. The attacker pane is only a shell.
+
+The prompt hostname tells you which pane you are in. Move with `Ctrl-b` and an arrow key. If an old session is still open, replace it:
+
+```bash
+tmux kill-session -t terrapin
+./demo/tmux-layout.sh
+```
 
 If the session already exists from rehearsal:
 

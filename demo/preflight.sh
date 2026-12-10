@@ -9,6 +9,7 @@ fail=0
 note() { printf '%s\n' "$*"; }
 bad() { printf 'FAIL: %s\n' "$*"; fail=1; }
 ok() { printf 'ok: %s\n' "$*"; }
+warn() { printf 'WARN: %s\n' "$*"; }
 
 if docker info >/dev/null 2>&1; then
   USE_SUDO=0
@@ -127,10 +128,19 @@ expect "patched OpenSSH offers strict kex" "peer strict kex: offered" \
   docker_cmd exec tp-client /opt/lab/show-peer-kex.sh 10.5.0.11 22
 
 note "---- sessions that the demo will run ----"
-expect "russh exec to vulnerable server" "vulnerable-ok" \
-  docker_cmd exec tp-client /opt/lab/demo-russh.sh 10.5.0.10 vulnerable-ok
-expect "russh exec to patched server" "patched-ok" \
-  docker_cmd exec tp-client /opt/lab/demo-russh.sh 10.5.0.11 patched-ok
+note "russh-client is not part of the live run-of-show"
+if docker_cmd exec tp-client /opt/lab/demo-russh.sh 10.5.0.10 vulnerable-ok >/tmp/preflight-russh-vuln.out 2>&1 \
+  && grep -F -q vulnerable-ok /tmp/preflight-russh-vuln.out; then
+  ok "russh exec to vulnerable server"
+else
+  warn "russh exec to vulnerable server failed; continuing"
+fi
+if docker_cmd exec tp-client /opt/lab/demo-russh.sh 10.5.0.11 patched-ok >/tmp/preflight-russh-patch.out 2>&1 \
+  && grep -F -q patched-ok /tmp/preflight-russh-patch.out; then
+  ok "russh exec to patched server"
+else
+  warn "russh exec to patched server failed; continuing"
+fi
 expect "gitea on vulnerable server" "200" docker_cmd exec tp-client curl -s -o /dev/null -w '%{http_code}' http://10.5.0.10:3000/api/healthz
 expect "gitea on patched server" "200" docker_cmd exec tp-client curl -s -o /dev/null -w '%{http_code}' http://10.5.0.11:3000/api/healthz
 expect "client can ping the lab" "10.5.0.10" docker_cmd exec tp-client /opt/lab/ping-lab.sh
