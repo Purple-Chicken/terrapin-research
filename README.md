@@ -29,6 +29,8 @@ git clone https://github.com/Purple-Chicken/terrapin-research.git && cd terrapin
 sudo docker compose up -d --build 
 ```
 
+Before a live demo, run `./demo/preflight.sh` and follow `demo/DEMO.md`. The rehearsal notes are in `demo/PREFLIGHT.md`.
+
 ### Shells:
 
 ```bash
