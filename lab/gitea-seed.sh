@@ -35,13 +35,16 @@ case "$code" in
     ;;
 esac
 
-if [ -s /etc/gitea/lab.pub ]; then
-  key=$(tr -d '\r\n' < /etc/gitea/lab.pub)
-  key_status=$(curl -s -o /tmp/gitea-key.json -w '%{http_code}' -u "lab:${LAB_SSH_PASSWORD}" \
-    -H 'Content-Type: application/json' \
-    -d "{\"title\":\"lab\",\"key\":\"${key}\"}" \
-    http://127.0.0.1:3000/api/v1/user/keys || true)
-  echo "install lab public key status ${key_status}"
-else
-  echo "no /etc/gitea/lab.pub yet; Gitea SSH pubkey auth is not configured"
+if [ -d /opt/russh-project ]; then
+    repo_dir=/tmp/russh-project
+    rm -rf "$repo_dir"
+    git clone "http://lab:${LAB_SSH_PASSWORD}@127.0.0.1:3000/lab/russh-project.git" "$repo_dir"
+    cp -a /opt/russh-project/. "$repo_dir/"
+    cd "$repo_dir"
+    git add -A
+    if ! git diff --cached --quiet; then
+        git -c user.name=lab -c user.email=lab@example.local \
+            commit -m "Seed russh project source"
+        git push origin HEAD
+    fi
 fi

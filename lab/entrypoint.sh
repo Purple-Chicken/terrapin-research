@@ -46,5 +46,6 @@ su -p -s /bin/sh git -c 'HOME=/home/git GITEA_WORK_DIR=/var/lib/gitea gitea admi
 # Gitea 1.21 accepts --must-change-password on user create only.
 # change-password rejects that flag, and set -e would exit before supervisord.
 su -p -s /bin/sh git -c 'HOME=/home/git GITEA_WORK_DIR=/var/lib/gitea gitea admin user change-password --config /etc/gitea/app.ini --username lab --password "$LAB_SSH_PASSWORD"'
+/usr/local/bin/sync-authorized-keys.sh || true
 
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf

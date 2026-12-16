@@ -9,6 +9,9 @@ networks:
       config:
         - subnet: 10.5.0.0/24
 
+volumes:
+  lab_pubkeys:
+
 services:
   target-server:
     build:
@@ -23,6 +26,8 @@ services:
         GITEA_SHA256: "ff8aecf97f66f4a3ec55532f26716612457738b93f5f667124fdd6c59fddd735"
         RUSSH_VERSION: "0.40.1"
         EXPECT_STRICT_KEX: "no"
+    volumes:
+      - lab_pubkeys:/shared/pubkeys
     image: tp-server:vulnerable
     container_name: tp-server
     hostname: tp-server
@@ -44,6 +49,8 @@ services:
         GITEA_SHA256: "ccf6cc2077401e382bca0d000553a781a42c9103656bd33ef32bf093cca570eb"
         RUSSH_VERSION: "0.40.2"
         EXPECT_STRICT_KEX: "yes"
+    volumes:
+      - lab_pubkeys:/shared/pubkeys
     image: tp-server:patched
     container_name: tp-server-patched
     hostname: tp-server-patched
@@ -53,7 +60,10 @@ services:
     tty: true
 
   attacker-kali:
-    image: kalilinux/kali-rolling:latest
+    build: 
+      context: . 
+      dockerfile: Dockerfile.attack 
+    image: tp-attack:local
     container_name: tp-attack
     hostname: tp-attack
     privileged: true
@@ -70,10 +80,6 @@ services:
       tp_net:
         ipv4_address: 10.5.0.20
     tty: true
-    command: >
-      bash -c "apt-get update &&
-               apt-get install -y dsniff tcpdump python3 python3-pip git net-tools iproute2 iputils-ping htop neovim netcat-traditional tshark ettercap-text-only &&
-               tail -f /dev/null"
 
   ssh-client:
     build:
@@ -86,3 +92,8 @@ services:
       tp_net:
         ipv4_address: 10.5.0.30
     tty: true
+    command: ["sleep", "infinity"]
+    environment:
+      LAB_SSH_PASSWORD: ${LAB_SSH_PASSWORD:-TerrapinTest123!}
+    volumes:
+      - lab_pubkeys:/shared/pubkeys

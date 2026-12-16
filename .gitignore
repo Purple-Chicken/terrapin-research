@@ -1,8 +1,15 @@
 *.pcap 
 target/ 
+__pycache__/ 
+*.pyc
 
 .DS_STORE
 .env 
 
 *.pem
 *.pub 
+*.pem 
+secrets/ 
+keys/ 
+id_ed2559 
+id_rsa 
