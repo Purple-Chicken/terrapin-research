@@ -115,6 +115,7 @@ COPY --from=gitea-fetch /tmp/gitea /usr/local/bin/gitea
 COPY --from=rust-builder /src/target/release/russh-server /usr/local/bin/russh-server
 COPY --from=rust-builder /src/target/release/russh-client /usr/local/bin/russh-client
 COPY lab/entrypoint.sh /usr/local/bin/lab-entrypoint.sh
+COPY lab/sync-authorized-keys.sh /usr/local/bin/sync-authorized-keys.sh
 COPY lab/gitea-seed.sh /usr/local/bin/gitea-seed.sh
 COPY lab/gitea/app.ini /etc/gitea/app.ini
 COPY lab/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
@@ -122,9 +123,13 @@ COPY lab/sshd_lab.conf /etc/ssh/sshd_config.d/lab.conf
 COPY russh-project/ /opt/russh-project/
 COPY demo/bin/show-release.sh demo/bin/show-strict-kex.sh demo/bin/show-listeners.sh demo/bin/ping-lab.sh /opt/lab/
 
-RUN chmod 0755 /usr/local/bin/gitea /usr/local/bin/russh-server /usr/local/bin/russh-client \
-      /usr/local/bin/lab-entrypoint.sh /usr/local/bin/gitea-seed.sh /opt/lab/* \
+RUN chmod 0755 /usr/local/bin/gitea /usr/local/bin/russh-server \
+    /usr/local/bin/russh-client \
+    /usr/local/bin/lab-entrypoint.sh \
+    /usr/local/bin/gitea-seed.sh \
+    /usr/local/bin/sync-authorized-keys.sh \
+    /opt/lab/* \
     && chown -R git:git /etc/gitea /var/lib/gitea
-
 EXPOSE 22 2222 2223 2224 3000
+COPY lab/sync-authorized-keys.sh /usr/local/bin/sync-authorized-keys.sh
 ENTRYPOINT ["/usr/local/bin/lab-entrypoint.sh"]

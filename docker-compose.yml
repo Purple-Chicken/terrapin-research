@@ -26,8 +26,6 @@ services:
         GITEA_SHA256: "ff8aecf97f66f4a3ec55532f26716612457738b93f5f667124fdd6c59fddd735"
         RUSSH_VERSION: "0.40.1"
         EXPECT_STRICT_KEX: "no"
-    environment:
-      LAB_PASSWORD: ${LAB_PASSWORD:?set LAB_PASSWORD in .env}
     volumes:
       - lab_pubkeys:/shared/pubkeys
     image: tp-server:vulnerable
@@ -51,8 +49,6 @@ services:
         GITEA_SHA256: "ccf6cc2077401e382bca0d000553a781a42c9103656bd33ef32bf093cca570eb"
         RUSSH_VERSION: "0.40.2"
         EXPECT_STRICT_KEX: "yes"
-    environment:
-      LAB_PASSWORD: ${LAB_PASSWORD:?set LAB_PASSWORD in .env}
     volumes:
       - lab_pubkeys:/shared/pubkeys
     image: tp-server:patched
@@ -99,11 +95,6 @@ services:
     entrypoint: ["/usr/local/bin/client-entrypoint.sh"]
     command: ["sleep", "infinity"]
     environment:
-      LAB_PASSWORD: ${LAB_PASSWORD:?set LAB_PASSWORD in .env}
+      LAB_SSH_PASSWORD: ${LAB_SSH_PASSWORD:-TerrapinTest123!}
     volumes:
       - lab_pubkeys:/shared/pubkeys
-    depends_on:
-      openssh-server:
-        condition: service_started
-      dropbear-server:
-        condition: service_started
