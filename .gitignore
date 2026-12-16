@@ -8,3 +8,8 @@ __pycache__/
 
 *.pem
 *.pub 
+*.pem 
+secrets/ 
+keys/ 
+id_ed2559 
+id_rsa 
