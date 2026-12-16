@@ -11,13 +11,13 @@ Every command is safe to run repeatedly; none keep state.
 
 2. DIRECT SSH — NO ATTACK (should succeed)
 ----------------------------------------------------------------
-  ssh -p 2222 lab@10.5.0.10 "hostname; uname -sr; date"   # OpenSSH vuln
-  ssh -p 2223 lab@10.5.0.10 "hostname; uname -sr; date"   # Dropbear
-  ssh -p 2225 lab@10.5.0.11 "hostname; uname -sr; date"   # russh patched
+  ssh -p 22 lab@10.5.0.10 "hostname; uname -sr; date"   # OpenSSH vuln
+  ssh -p 2222 lab@10.5.0.10 "hostname; uname -sr; date"   # Dropbear
+  ssh -p 2223 lab@10.5.0.11 "hostname; uname -sr; date"   # russh patched
 
   Compare against patched/vuln on the other ports:
-  ssh -p 2222 lab@10.5.0.11 "hostname; uname -sr; date"
-  ssh -p 2225 lab@10.5.0.10 "hostname; uname -sr; date"
+  ssh -p 22 lab@10.5.0.11 "hostname; uname -sr; date"
+  ssh -p 2223 lab@10.5.0.10 "hostname; uname -sr; date"
 
 3. GITEA CLONE — NO ATTACK
 ----------------------------------------------------------------
@@ -28,12 +28,12 @@ Every command is safe to run repeatedly; none keep state.
 
 4. THROUGH THE ATTACKER (start relay in ATTACKER pane first)
 ----------------------------------------------------------------
+  ssh -p 22 lab@10.5.0.20 "hostname; uname -sr; date"
   ssh -p 2222 lab@10.5.0.20 "hostname; uname -sr; date"
   ssh -p 2223 lab@10.5.0.20 "hostname; uname -sr; date"
-  ssh -p 2225 lab@10.5.0.20 "hostname; uname -sr; date"
 
   Verbose handshake:
-  ssh -vvv -p 2222 lab@10.5.0.20 "hostname" 2>&1 \
+  ssh -vvv -p 22 lab@10.5.0.20 "hostname" 2>&1 \
     | grep -iE 'kex|strict|seq|terrapin|prefix'
 
 5. SERVER-SIDE LOGS (use the server panes in window 1)
