@@ -63,7 +63,7 @@ done
 # SSH client config: use only our lab key, don't hang on first-connect prompts.
 mkdir -p /root/.ssh
 cat > /root/.ssh/config <<EOF
-Host 10.5.0.10 10.5.0.11
+Host 10.5.0.10 10.5.0.11 10.5.0.20
     IdentityFile $KEY
     IdentitiesOnly yes
     StrictHostKeyChecking no
