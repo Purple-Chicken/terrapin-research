@@ -92,7 +92,6 @@ services:
       tp_net:
         ipv4_address: 10.5.0.30
     tty: true
-    entrypoint: ["/usr/local/bin/client-entrypoint.sh"]
     command: ["sleep", "infinity"]
     environment:
       LAB_SSH_PASSWORD: ${LAB_SSH_PASSWORD:-TerrapinTest123!}

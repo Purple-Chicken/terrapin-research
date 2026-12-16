@@ -31,7 +31,7 @@ PUBKEY_BODY=$(cat "$PUBKEY")
 for host in $SERVERS; do
     echo "[client] waiting for Gitea on ${host}:${GITEA_PORT}"
     i=0
-    until curl -sf -u "${GITEA_USER}:${LAB_PASSWORD}" \
+    until curl -sf -u "${GITEA_USER}:${LAB_SSH_PASSWORD}" \
         "http://${host}:${GITEA_PORT}/api/v1/user" >/dev/null 2>&1; do
         i=$((i + 1))
         if [ "$i" -ge 120 ]; then
@@ -44,7 +44,7 @@ for host in $SERVERS; do
 
     body=$(printf '{"title":"tp-client","key":"%s"}' "$PUBKEY_BODY")
     code=$(curl -s -o /tmp/gitea-key.out -w '%{http_code}' \
-        -u "${GITEA_USER}:${LAB_PASSWORD}" \
+        -u "${GITEA_USER}:${LAB_SSH_PASSWORD}" \
         -H 'Content-Type: application/json' \
         -d "$body" \
         "http://${host}:${GITEA_PORT}/api/v1/user/keys")
